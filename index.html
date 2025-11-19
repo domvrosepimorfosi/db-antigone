@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Αντιγόνη vs Κρέων – Δομημένη Αντιπαράθεση</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --card-bg: #ffffff;
+      --accent: #7b1fa2;
+      --accent-soft: #e1bee7;
+      --accent-alt: #c62828;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --border: #dddddd;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #fdf5ff 0, #f7f7fb 40%, #f0f0f5 100%);
+      color: var(--text-main);
+    }
+
+    header {
+      padding: 1.2rem 1rem 0.3rem;
+      text-align: center;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .site-logo {
+      height: 52px;
+      width: auto;
+    }
+
+    header h1 {
+      margin: 0.2rem 0;
+      font-size: 1.7rem;
+      color: var(--accent);
+    }
+
+    header p {
+      margin: 0.2rem 0 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 0 auto 2rem;
+      padding: 0 1rem 2rem;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 0.3rem 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d0c7dc;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .step-dot.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.4rem 1.3rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(6px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
+    h3 {
+      margin-top: 0.6rem;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    p {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin: 0.2rem 0 0.6rem;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+      text-align: justify;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: 0 4px 10px rgba(123,31,162,0.2);
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    }
+
+    button.secondary {
+      background: #e0e0e0;
+      color: #333333;
+      box-shadow: none;
+    }
+
+    button.small {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(123,31,162,0.25);
+    }
+
+    button.secondary:hover {
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      margin: 0.2rem 0 0.45rem;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+      text-align: justify;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(123,31,162,0.12);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .role-box {
+      border-radius: 10px;
+      border: 1px dashed #c1b5d4;
+      padding: 0.6rem 0.7rem;
+      background: #faf5ff;
+    }
+
+    .role-box.creon {
+      background: #fff4f4;
+    }
+
+    .role-box.judges {
+      background: #f5f9ff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--accent-soft);
+      color: #4a148c;
+      margin-bottom: 0.2rem;
+    }
+
+    .badge.red {
+      background: #ffcdd2;
+      color: #b71c1c;
+    }
+
+    .badge.blue {
+      background: #bbdefb;
+      color: #0d47a1;
+    }
+
+    .vote-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .vote-box {
+      border-radius: 10px;
+      padding: 0.5rem 0.6rem;
+      background: #fafafa;
+      border: 1px dashed var(--border);
+    }
+
+    .vote-results {
+      margin-top: 0.6rem;
+      font-size: 0.92rem;
+    }
+
+    .bar-chart {
+      margin-top: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .bar-label {
+      width: 105px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      flex: 1;
+      background: #eeeaf5;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 12px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg,#7b1fa2,#ba68c8);
+      min-width: 2%;
+    }
+
+    .bar-fill.alt {
+      background: linear-gradient(90deg,#c62828,#ef5350);
+    }
+
+    .bar-fill.neutral {
+      background: linear-gradient(90deg,#546e7a,#90a4ae);
+    }
+
+    .timer-display {
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-align: center;
+      margin: 0.4rem 0 0.6rem;
+    }
+
+    .timer-display span {
+      display: inline-block;
+      min-width: 2ch;
+    }
+
+    .inline-inputs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 0.2rem;
+    }
+
+    .inline-inputs input[type="number"] {
+      width: 70px;
+    }
+
+    .range-row {
+      margin-bottom: 0.7rem;
+    }
+
+    .range-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .range-row input[type="range"] {
+      width: 100%;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* Δυναμικά επιχειρήματα (Βήμα 4) */
+    .arg-card {
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.5rem 0.6rem;
+      margin-top: 0.4rem;
+      background: #fafafa;
+    }
+
+    .arg-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      color: var(--text-muted);
+    }
+
+    /* Likert poll (Βήμα 8) */
+    .poll-block {
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.6rem 0.7rem;
+      background: #fafafa;
+      margin-bottom: 0.8rem;
+    }
+
+    .likert-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: flex-end;
+      margin-top: 0.3rem;
+    }
+
+    .likert-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .likert-col span {
+      margin-bottom: 0.1rem;
+    }
+
+    .likert-col input[type="number"] {
+      width: 54px;
+      text-align: center;
+      padding: 0.25rem 0.4rem;
+      margin: 0;
+    }
+
+    /* Βήμα 5 – Σενάρια & φράσεις */
+    .phrase-bank {
+      margin-top: 0.6rem;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.6rem 0.7rem;
+      background: #fdf9ff;
+      font-size: 0.9rem;
+    }
+
+    .phrase-bank h4 {
+      margin: 0.2rem 0 0.2rem;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .phrase-bank ul {
+      margin: 0.1rem 0 0.5rem;
+    }
+
+    details.scenario {
+      margin-top: 0.6rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+      padding: 0.5rem 0.7rem 0.6rem;
+    }
+
+    details.scenario[open] {
+      background: #f3ecff;
+      border-color: var(--accent-soft);
+    }
+
+    details.scenario summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      list-style: none;
+      outline: none;
+    }
+
+    details.scenario summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .scenario-description {
+      margin-top: 0.4rem;
+      font-size: 0.94rem;
+      text-align: justify;
+    }
+
+    .scenario-notes {
+      margin-top: 0.4rem;
+    }
+
+    .scenario-notes h4 {
+      margin: 0.15rem 0 0.15rem;
+      font-size: 0.95rem;
+    }
+
+    /* Rubric κριτών (Βήμα 6) – πιο «πλούσιο» αισθητικά */
+    .rubric-block {
+      margin-top: 0.6rem;
+      border-radius: 14px;
+      border: 1px solid #d1c4e9;
+      padding: 0.8rem 0.9rem 0.9rem;
+      background: radial-gradient(circle at top left,#f3e5f5 0,#fafafa 40%,#ffffff 100%);
+    }
+
+    .rubric-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .rubric-title-row strong {
+      font-size: 0.98rem;
+      color: #4a148c;
+    }
+
+    .rubric-badge-round {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: #ede7f6;
+      color: #4a148c;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .rubric-table {
+      margin-top: 0.6rem;
+      border-radius: 10px;
+      background: #fdfbff;
+      padding: 0.45rem 0.55rem 0.55rem;
+    }
+
+    .rubric-row {
+      display: grid;
+      grid-template-columns: 2.4fr 0.9fr 0.9fr;
+      gap: 0.35rem 0.5rem;
+      align-items: center;
+      font-size: 0.9rem;
+      padding: 0.18rem 0;
+    }
+
+    .rubric-row.header {
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1px solid #e0d7f3;
+      margin-bottom: 0.2rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .rubric-row:not(.header) {
+      border-bottom: 1px dashed #efe5ff;
+    }
+
+    .rubric-row:last-child {
+      border-bottom: none;
+    }
+
+    .rubric-col-label {
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 0.18rem 0.4rem;
+      border-radius: 999px;
+    }
+
+    .rubric-col-label.antigone-col {
+      background: #f3e5f5;
+      color: #4a148c;
+    }
+
+    .rubric-col-label.creon-col {
+      background: #ffebee;
+      color: #b71c1c;
+    }
+
+    .rubric-label {
+      font-size: 0.88rem;
+      color: #4e3b63;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .rubric-table input[type="number"] {
+      width: 56px;
+      margin: 0;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .rubric-input {
+      border-radius: 999px;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.35rem;
+    }
+
+    .rubric-input-antigone {
+      background: #f9f1ff;
+      border-color: #d1c4e9;
+      color: #4a148c;
+    }
+
+    .rubric-input-creon {
+      background: #ffebee;
+      border-color: #ffcdd2;
+      color: #b71c1c;
+    }
+
+    .rubric-input-antigone:focus {
+      border-color: #7b1fa2;
+      box-shadow: 0 0 0 2px rgba(123,31,162,0.2);
+    }
+
+    .rubric-input-creon:focus {
+      border-color: #c62828;
+      box-shadow: 0 0 0 2px rgba(198,40,40,0.2);
+    }
+
+    .round-progress {
+      margin-top: 0.6rem;
+    }
+
+    .round-track {
+      width: 100%;
+      height: 14px;
+      background: linear-gradient(90deg,#ffebee,#ede7f6);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .round-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg,#c62828,#7b1fa2);
+      width: 0%;
+      transition: width 0.35s ease-out;
+    }
+
+    .round-progress-label-text {
+      margin-top: 0.25rem;
+      font-size: 0.86rem;
+      color: #4e3b63;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .round-results-text {
+      margin-top: 0.45rem;
+      font-size: 0.9rem;
+      color: #3e2b58;
+      text-align: justify;
+    }
+
+    .rubric-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .no-print {
+      /* σημεία που κρύβονται στην εκτύπωση */
+    }
+
+    footer {
+      text-align: center;
+      padding: 0.7rem 0.5rem 1.3rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    #print-summary {
+      display: none;
+      padding: 1.5rem;
+      max-width: 950px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+    }
+
+    #print-summary h1 {
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+
+    #print-summary h2 {
+      font-size: 1.1rem;
+      margin-top: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    #print-summary h3 {
+      font-size: 1rem;
+      margin-top: 0.6rem;
+      margin-bottom: 0.2rem;
+    }
+
+    #print-summary p {
+      line-height: 1.4;
+      text-align: justify;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.35rem;
+      }
+      .card {
+        padding: 1.1rem 0.95rem;
+      }
+      .rubric-row {
+        grid-template-columns: 1.9fr 0.8fr 0.8fr;
+      }
+    }
+
+    /* Εκτύπωση μόνο με τα αποτελέσματα (χωρίς footer) */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header,
+      main,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+      #print-summary {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <img src="greek logo.png" alt="Λογότυπο" class="site-logo">
+    <h1>Αντιγόνη vs Κρέων</h1>
+  </div>
+  <p>Δομημένη αντιπαράθεση για νόμο, ηθική και ενεργό/ή πολίτη</p>
+  <div class="step-indicator" id="stepIndicator"></div>
+</header>
+
+<main>
+  <!-- Βήμα 1 – Εισαγωγή -->
+  <section class="card step active">
+    <h2>Βήμα 1: Εισαγωγή</h2>
+    <p>
+      Θα δουλέψουμε πάνω στην <strong>Αντιγόνη</strong> του Σοφοκλή μέσα από μια οργανωμένη
+      αντιπαράθεση ανάμεσα στη στάση της Αντιγόνης και στη στάση του Κρέοντα.
+    </p>
+    <p>
+      Θα σκεφτείτε τι σημαίνει για εσάς <strong>δικαιοσύνη</strong>, πότε ένας νόμος μπορεί να θεωρηθεί άδικος
+      και τι θα κάνατε εσείς στη θέση των προσώπων του έργου. Θα χωριστούμε σε ομάδες,
+      θα προετοιμάσετε επιχειρήματα και στο τέλος θα δούμε αν και πόσο άλλαξε η άποψή σας.
+    </p>
+    <p>
+      Σκοπός δεν είναι να «κερδίσει» κάποιος, αλλά να μάθουμε να ακούμε ο ένας τον άλλον,
+      να επιχειρηματολογούμε και να συνδέουμε το έργο με τη δική μας ζωή
+      ως μελλοντικοί/ές ενεργοί/ές πολίτες.
+    </p>
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" disabled>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Έναρξη ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 2 – Προ-ψηφοφορία -->
+  <section class="card step">
+    <h2>Βήμα 2: Αρχική ψηφοφορία</h2>
+    <p>
+      Πριν ξεκινήσει το debate, η τάξη τοποθετείται αυθόρμητα στο ερώτημα:
+    </p>
+    <p><strong>«Ποια στάση νιώθεις πιο κοντά στη δική σου αντίληψη για τη δικαιοσύνη;»</strong></p>
+    <p class="muted">
+      Οι μαθητές/τριες ψηφίζουν με ανάταση χεριού και ο/η καθηγητής/τρια σημειώνει
+      πόσα χέρια σηκώθηκαν σε κάθε επιλογή.
+    </p>
+
+    <div class="vote-inputs">
+      <div class="vote-box">
+        <strong>Υπέρ Αντιγόνης</strong>
+        <input type="number" id="pre-antigone" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Υπέρ Κρέοντα</strong>
+        <input type="number" id="pre-creon" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Δεν είμαι σίγουρος/η</strong>
+        <input type="number" id="pre-unsure" min="0" value="0">
+      </div>
+    </div>
+
+    <button class="small no-print" type="button" onclick="calculatePreVote()">Υπολογισμός &amp; γράφημα</button>
+
+    <div id="pre-results" class="vote-results"></div>
+    <div id="pre-chart" class="bar-chart"></div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 3 – Ομάδες & Ρόλοι -->
+  <section class="card step">
+    <h2>Βήμα 3: Ομάδες &amp; ρόλοι</h2>
+    <p>
+      Η τάξη χωρίζεται σε δύο βασικές ομάδες και, αν το επιθυμείτε,
+      σε μια τρίτη ομάδα κριτών/τριών / παρατηρητών/τριών.
+    </p>
+
+    <div class="grid-2">
+      <div class="role-box">
+        <div class="badge">🧕 Ομάδα Αντιγόνης</div>
+        <p>
+          Υπερασπίζεται την υπεροχή της <strong>ηθικής συνείδησης</strong> και του «θείου νόμου»
+          απέναντι σε άδικο ανθρώπινο νόμο, την πίστη στην οικογενειακή υποχρέωση
+          και την <strong>αντίσταση σε άδικη εξουσία</strong>.
+        </p>
+      </div>
+      <div class="role-box creon">
+        <div class="badge red">👑 Ομάδα Κρέοντα</div>
+        <p>
+          Υπερασπίζεται την ανάγκη για <strong>σταθερότητα, τάξη και ασφάλεια</strong> στην πόλη,
+          την ευθύνη του/της ηγέτη/ηγέτιδας να εφαρμόζει τους νόμους χωρίς μεροληψία
+          και τον κίνδυνο χάους όταν ο/η καθένας/καθεμιά υπακούει μόνο στη δική του/της συνείδηση.
+        </p>
+      </div>
+      <div class="role-box judges">
+        <div class="badge blue">⚖️ Κριτές – Παρατηρητές/τριες</div>
+        <p>
+          Παρακολουθούν το debate, σημειώνουν τα πιο πειστικά επιχειρήματα
+          και ελέγχουν αν τηρούνται οι κανόνες σεβασμού στον αντίλογο.
+        </p>
+      </div>
+    </div>
+
+    <p class="muted">
+      Μπορείτε να σημειώσετε εδώ πώς κατανεμήθηκαν οι μαθητές/τριες (προαιρετικό):
+    </p>
+    <textarea id="roles-notes" placeholder="Σύντομη σημείωση για τη σύνθεση των ομάδων..."></textarea>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 4 – Τράπεζα επιχειρημάτων (δυναμικά πλαίσια) -->
+  <section class="card step">
+    <h2>Βήμα 4: Τράπεζα επιχειρημάτων</h2>
+    <p>
+      Οι ομάδες προετοιμάζουν 3–5 βασικά επιχειρήματα.
+      Καθώς δουλεύετε, μπορείτε να δημιουργείτε νέα πλαίσια επιχειρημάτων εδώ.
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <h3>🧕 Επιχειρήματα Αντιγόνης</h3>
+        <div id="antigone-arguments"></div>
+        <button class="small no-print" type="button" onclick="addArgumentCard('antigone')">➕ Προσθήκη επιχειρήματος</button>
+        <p class="muted">
+          Κάθε πάτημα δημιουργεί νέο πλαίσιο με χωριστή καταγραφή επιχειρήματος.
+        </p>
+      </div>
+
+      <div>
+        <h3>👑 Επιχειρήματα Κρέοντα</h3>
+        <div id="creon-arguments"></div>
+        <button class="small no-print" type="button" onclick="addArgumentCard('creon')">➕ Προσθήκη επιχειρήματος</button>
+        <p class="muted">
+          Κάθε πάτημα δημιουργεί νέο πλαίσιο με χωριστή καταγραφή επιχειρήματος.
+        </p>
+      </div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="printArguments()">🖨️ Αποθήκευση / Εκτύπωση επιχειρημάτων σε PDF</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Σύγχρονα παραδείγματα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 5 – Σύγχρονα παραδείγματα πολιτικής ανυπακοής (σενάρια + φράσεις) -->
+ <section class="card step">
+  <h2>Βήμα 5: Σύγχρονα παραδείγματα πολιτικής ανυπακοής</h2>
+  <p>
+    <strong>Πολιτική ανυπακοή</strong> ονομάζουμε τη συνειδητή, δημόσια και ειρηνική
+    παραβίαση ενός νόμου ή κανονισμού, όταν κάποιος/κάποια θεωρεί ότι είναι βαθιά άδικος.
+    Στόχος δεν είναι η βία ή το χάος, αλλά να σταλεί ένα ξεκάθαρο μήνυμα στην κοινωνία
+    και στο κράτος, ακόμη κι αν ο/η πολίτης δεχτεί τις συνέπειες.
+  </p>
+  <p>
+    Επιλέξτε 1–2 από τα παρακάτω σενάρια και συζητήστε:
+    <em>είναι νόμιμες οι πράξεις; είναι δίκαιες; τι θα έλεγαν η Αντιγόνη και ο Κρέων;</em>
+  </p>
+
+
+    <button id="phrase-bank-toggle" class="small secondary no-print" type="button" onclick="togglePhraseBank()">
+      🗣️ Φράσεις για διατύπωση επιχειρημάτων
+    </button>
+
+    <div id="phrase-bank" class="phrase-bank no-print" style="display:none;">
+      <h4>Φράσεις από την οπτική «Αντιγόνης» (υπέρ πολιτικής ανυπακοής)</h4>
+      <ul>
+        <li>«Όταν ο νόμος συγκρούεται με τη συνείδηση, προτεραιότητα έχει η ανθρώπινη αξιοπρέπεια.»</li>
+        <li>«Σε αυτή την περίπτωση ο νόμος δεν προστατεύει τη δικαιοσύνη, αλλά τη διαταραγμένη τάξη.»</li>
+        <li>«Το να υπακούσω τυφλά σε έναν άδικο κανόνα θα ήταν συνενοχή.»</li>
+        <li>«Η πολιτική ανυπακοή είναι ειρηνικός τρόπος να δείξω ότι κάτι πρέπει να αλλάξει.»</li>
+        <li>«Κάποιες φορές η παράβαση του νόμου είναι ηθικό καθήκον, όχι εγωισμός.»</li>
+      </ul>
+
+      <h4>Φράσεις από την οπτική «Κρέοντα» (υπέρ τήρησης νόμου και τάξης)</h4>
+      <ul>
+        <li>«Αν ο/η καθένας/καθεμιά αποφασίζει μόνος/η του ποιον νόμο θα τηρήσει, η κοινωνία κινδυνεύει με χάος.»</li>
+        <li>«Οι αλλαγές πρέπει να γίνονται μέσα από θεσμούς, όχι με μονομερείς παραβάσεις.»</li>
+        <li>«Ο νόμος ισχύει για όλους/ες και η επιλεκτική εφαρμογή του υπονομεύει την ισονομία.»</li>
+        <li>«Η πολιτεία πρέπει να εγγυάται πρώτα την ασφάλεια και μετά τις ατομικές πρωτοβουλίες.»</li>
+        <li>«Υπάρχουν πιο υπεύθυνοι τρόποι διαμαρτυρίας, χωρίς να διαταράσσεται η δημόσια τάξη.»</li>
+      </ul>
+
+      <h4>Ουδέτερες / συνθετικές φράσεις (για κριτές/τριες, συζήτηση, σύνθεση)</h4>
+      <ul>
+        <li>«Από τη μια πλευρά… ενώ από την άλλη…»</li>
+        <li>«Το δύσκολο είναι να βρεθεί ισορροπία ανάμεσα στην τάξη και στα δικαιώματα.»</li>
+        <li>«Η πράξη αυτή μπορεί να είναι παράνομη, αλλά τα αιτήματα ίσως να είναι δίκαια.»</li>
+        <li>«Χρειάζεται να σκεφτούμε ποιοι επηρεάζονται θετικά και ποιοι αρνητικά.»</li>
+        <li>«Τι θα γινόταν αν όλοι/ες έκαναν το ίδιο; Τι θα γινόταν αν κανείς/καμία δεν αντιδρούσε;»</li>
+      </ul>
+    </div>
+
+    <!-- Σενάριο 1 – Περιβαλλοντικό κίνημα -->
+    <details class="scenario" data-antigone-id="scenario1-antigone" data-creon-id="scenario1-creon">
+      <summary>🌍 Σενάριο 1 – Μαθητές/τριες μπλοκάρουν πρόσβαση σε ρυπογόνο εργοστάσιο</summary>
+      <p class="scenario-description">
+        Ομάδα μαθητών/τριών λυκείου συμμετέχει σε πανελλαδική κινητοποίηση για την προστασία
+        ενός ποταμού που ρυπαίνεται από εργοστάσιο. Οι μαθητές/τριες κάθονται συμβολικά μπροστά
+        στην είσοδο του εργοστασίου για να εμποδίσουν τα φορτηγά να μπουν και να βγουν.
+        Η αστυνομία καλεί τους/τις μαθητές/τριες να απομακρυνθούν, επικαλούμενη τον Κώδικα Οδικής
+        Κυκλοφορίας και την παρεμπόδιση της λειτουργίας της επιχείρησης. Κάποιοι γονείς
+        ανησυχούν για πιθανές νομικές συνέπειες, ενώ άλλοι στηρίζουν την πράξη.
+      </p>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική Αντιγόνης</h4>
+          <textarea id="scenario1-antigone" placeholder="Τι θα έλεγε η Αντιγόνη για αυτή τη μορφή περιβαλλοντικής διαμαρτυρίας;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική Κρέοντα</h4>
+          <textarea id="scenario1-creon" placeholder="Τι θα έλεγε ο Κρέων για το μπλοκάρισμα της εισόδου σε ένα εργοστάσιο;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <!-- Σενάριο 2 – Ανθρώπινα δικαιώματα -->
+    <details class="scenario" data-antigone-id="scenario2-antigone" data-creon-id="scenario2-creon">
+      <summary>👥 Σενάριο 2 – Πορεία για περιστατικά αστυνομικής βίας</summary>
+      <p class="scenario-description">
+        Μια νεανική οργάνωση για τα ανθρώπινα δικαιώματα οργανώνει ειρηνική πορεία στο
+        κέντρο της πόλης, διαμαρτυρόμενη για περιστατικά αστυνομικής βίας σε βάρος
+        προσφύγων και μεταναστών/ριών. Η πορεία έχει δηλωθεί κανονικά, αλλά σε κάποιο σημείο
+        οι διαδηλωτές/τριες κλείνουν για αρκετή ώρα την είσοδο μιας δημόσιας υπηρεσίας.
+        Κάποιοι γράφουν συνθήματα στους τοίχους. Οι φορείς της πόλης καταγγέλλουν
+        καταστροφές, ενώ οι διαδηλωτές/τριες μιλούν για «ισχυρό μήνυμα υπέρ της ανθρώπινης
+        αξιοπρέπειας».
+      </p>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική Αντιγόνης</h4>
+          <textarea id="scenario2-antigone" placeholder="Πώς θα σχολίαζε η Αντιγόνη την παραβίαση κανόνων για χάρη της προστασίας των δικαιωμάτων;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική Κρέοντα</h4>
+          <textarea id="scenario2-creon" placeholder="Πώς θα αξιολογούσε ο Κρέων αυτή τη μορφή διαμαρτυρίας;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <!-- Σενάριο 3 – Κατάληψη σχολείου για τα κινητά -->
+    <details class="scenario" data-antigone-id="scenario3-antigone" data-creon-id="scenario3-creon">
+      <summary>🧑‍🎓 Σενάριο 3 – Κατάληψη σχολείου ενάντια στον νόμο για τα κινητά</summary>
+      <p class="scenario-description">
+        Σε ένα Γενικό Λύκειο, οι μαθητές/τριες αποφασίζουν μονοήμερη κατάληψη διαμαρτυρόμενοι/ες
+        για το καθεστώς απαγόρευσης των κινητών τηλεφώνων στον σχολικό χώρο. Αναφέρουν
+        ότι, σύμφωνα με την απόφαση 102791/ΓΔ4/2024 (ΦΕΚ Β’ 5130/10.09.2024),
+        απαγορεύεται η εμφανής κατοχή και η χρήση κινητού τηλεφώνου από τους/τις μαθητές/τριες
+        σε όλους τους σχολικούς χώρους.
+      </p>
+      <p class="scenario-description">
+        Οι μαθητές/τριες ζητούν να επιτραπεί η χρήση κινητών στα διαλείμματα και επικαλούνται
+        το δικαίωμά τους στην επικοινωνία και στην «ψηφιακή ελευθερία». Η διεύθυνση του σχολείου
+        τονίζει ότι οι μαθητές/τριες παραβιάζουν τον κανονισμό φοίτησης (κατάληψη, διακοπή μαθημάτων)
+        και τη νομοθεσία για τα κινητά, ενώ υπενθυμίζει ότι η κατάληψη δημόσιου σχολείου μπορεί
+        να θεωρηθεί παράνομη πράξη «διατάραξης της λειτουργίας δημόσιας υπηρεσίας», σύμφωνα με τον
+        Ποινικό Κώδικα (άρθρο 168, όπως ισχύει, και τις ειδικές προβλέψεις για χώρους πρωτοβάθμιας
+        και δευτεροβάθμιας εκπαίδευσης).
+        Μέσα στην τάξη ανοίγει συζήτηση: είναι η κατάληψη δικαιολογημένη μορφή αντίδρασης
+        ή προσβάλλει τα δικαιώματα των υπόλοιπων μαθητών/τριών;
+      </p>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική Αντιγόνης</h4>
+          <textarea id="scenario3-antigone" placeholder="Πώς θα υπερασπιζόταν η Αντιγόνη την κατάληψη; Σε τι θα έδινε προτεραιότητα;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική Κρέοντα</h4>
+          <textarea id="scenario3-creon" placeholder="Πώς θα υποστήριζε ο Κρέων τον κανονισμό για τα κινητά και την αντίδραση της διεύθυνσης;"></textarea>
+        </div>
+      </div>
+    </details>
+
+
+    <!-- Σενάριο 4 – Άλλο σενάριο που προτείνει η τάξη -->
+    <details class="scenario" data-antigone-id="scenario4-antigone" data-creon-id="scenario4-creon">
+      <summary>➕ Σενάριο 4 – Άλλη μορφή συλλογικής δράσης (πρόταση της τάξης)</summary>
+      <p class="scenario-description">
+        Εδώ μπορείτε να περιγράψετε ένα επιπλέον σενάριο συλλογικής δράσης που
+        προτείνει η τάξη (π.χ. μποϊκοτάζ σε προϊόν, διαδικτυακή καμπάνια,
+        αποχή από ένα μάθημα κτλ.). Περιγράψτε σύντομα τι συμβαίνει και ποιες
+        είναι οι πιθανές συνέπειες.
+      </p>
+      <textarea id="scenario4-description" placeholder="Περιγραφή σεναρίου που προτείνει η τάξη..."></textarea>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική Αντιγόνης</h4>
+          <textarea id="scenario4-antigone" placeholder="Τι θα έλεγε η Αντιγόνη για αυτό το σενάριο;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική Κρέοντα</h4>
+          <textarea id="scenario4-creon" placeholder="Τι θα έλεγε ο Κρέων για αυτό το σενάριο;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <div class="btn-row no-print" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="printScenarios()">🖨️ Αποθήκευση / Εκτύπωση σεναρίων σε PDF</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Debate &amp; χρονόμετρο ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 6 – Debate & χρονόμετρο + rubric -->
+  <section class="card step">
+    <h2>Βήμα 6: Debate «Αντιγόνη vs Κρέων»</h2>
+    <p>
+      Ακολουθεί το debate σε 2–3 γύρους (βασικά επιχειρήματα, ανταπάντηση, καταληκτική δήλωση).
+      Ο χρόνος του/της κάθε ομιλητή/τριας ρυθμίζεται από το χρονόμετρο.
+    </p>
+
+    <h3>Χρονόμετρο</h3>
+    <div class="inline-inputs">
+      <label for="timer-minutes" class="muted">Λεπτά:</label>
+      <input type="number" id="timer-minutes" min="0" value="3">
+      <label for="timer-seconds" class="muted">Δευτ.:</label>
+      <input type="number" id="timer-seconds" min="0" max="59" value="0">
+      <label for="speaker-select" class="muted">Ομάδα που μιλά:</label>
+      <select id="speaker-select">
+        <option value="Αντιγόνη">🧕 Αντιγόνη</option>
+        <option value="Κρέων">👑 Κρέων</option>
+      </select>
+    </div>
+
+    <div class="timer-display" id="timer-display">
+      <span id="display-min">03</span>:<span id="display-sec">00</span>
+    </div>
+    <p class="muted" id="current-speaker">Τώρα μιλά: Αντιγόνη</p>
+
+    <div class="btn-row no-print">
+      <button class="small" type="button" onclick="startTimer()">▶ Έναρξη</button>
+      <button class="small secondary" type="button" onclick="resetTimer()">⏹ Στοπ / Επαναφορά</button>
+    </div>
+
+    <h3>Κριτήρια για τους/τις κριτές/τριες / παρατηρητές/τριες</h3>
+    <ul>
+      <li><strong>Χρησιμοποίησε η ομάδα συγκεκριμένα χωρία ή στοιχεία από το κείμενο;</strong></li>
+      <li><strong>Σύνδεσε τα επιχειρήματα με τη σημερινή πραγματικότητα;</strong></li>
+      <li><strong>Τήρησε τους κανόνες σεβασμού απέναντι στον αντίλογο;</strong></li>
+      <li><strong>Διατύπωσε σαφές συμπέρασμα;</strong></li>
+    </ul>
+
+    <div class="rubric-block">
+      <div class="rubric-title-row">
+        <strong>Rubric αξιολόγησης γύρου από τους/τις κριτές/τριες</strong>
+        <span class="rubric-badge-round">Κλίμακα 1–4 ανά κριτήριο</span>
+      </div>
+      <p class="muted" style="margin-top:0.3rem;">
+        1 = χρειάζεται βελτίωση, 2 = ικανοποιητικά, 3 = πολύ καλά, 4 = εξαιρετικά.
+      </p>
+
+      <div class="rubric-table">
+        <div class="rubric-row header">
+          <div>Κριτήριο</div>
+          <div class="rubric-col-label antigone-col">🧕 Αντιγόνη (1–4)</div>
+          <div class="rubric-col-label creon-col">👑 Κρέων (1–4)</div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Χρησιμοποίησε η ομάδα συγκεκριμένα χωρία ή στοιχεία από το κείμενο;</div>
+          <div><input class="rubric-input rubric-input-antigone" type="number" min="1" max="4" id="rubric-antigone-1"></div>
+          <div><input class="rubric-input rubric-input-creon" type="number" min="1" max="4" id="rubric-creon-1"></div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Σύνδεσε τα επιχειρήματα με τη σημερινή πραγματικότητα;</div>
+          <div><input class="rubric-input rubric-input-antigone" type="number" min="1" max="4" id="rubric-antigone-2"></div>
+          <div><input class="rubric-input rubric-input-creon" type="number" min="1" max="4" id="rubric-creon-2"></div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Τήρησε τους κανόνες σεβασμού απέναντι στον αντίλογο;</div>
+          <div><input class="rubric-input rubric-input-antigone" type="number" min="1" max="4" id="rubric-antigone-3"></div>
+          <div><input class="rubric-input rubric-input-creon" type="number" min="1" max="4" id="rubric-creon-3"></div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Διατύπωσε σαφές συμπέρασμα;</div>
+          <div><input class="rubric-input rubric-input-antigone" type="number" min="1" max="4" id="rubric-antigone-4"></div>
+          <div><input class="rubric-input rubric-input-creon" type="number" min="1" max="4" id="rubric-creon-4"></div>
+        </div>
+      </div>
+
+      <div class="rubric-buttons-row no-print">
+        <button class="small" type="button" onclick="calculateRoundScores()">📏 Υπολογισμός βαθμολογίας γύρου</button>
+        <button class="small secondary" type="button" onclick="printRound()">🖨️ Αποθήκευση / Εκτύπωση βαθμολογίας σε PDF</button>
+      </div>
+
+      <div id="round-results" class="round-results-text"></div>
+
+      <div class="round-progress">
+        <div class="round-track" id="round-progress-track">
+          <div class="round-fill" id="round-progress-fill"></div>
+        </div>
+        <div id="round-progress-label" class="round-progress-label-text"></div>
+      </div>
+    </div>
+
+    <textarea id="judges-notes" placeholder="Σημειώσεις κριτών/τριών / παρατηρητών/τριών (προαιρετικά)..."></textarea>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Τελική ψηφοφορία ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 7 – Τελική ψηφοφορία & σύγκριση -->
+  <section class="card step">
+    <h2>Βήμα 7: Τελική ψηφοφορία &amp; σύγκριση</h2>
+    <p>
+      Μετά το debate, η τάξη ψηφίζει ξανά για το ίδιο ερώτημα.
+      Συγκρίνετε την εικόνα «πριν» και «μετά».
+    </p>
+
+    <div class="vote-inputs">
+      <div class="vote-box">
+        <strong>Υπέρ Αντιγόνης (μετά)</strong>
+        <input type="number" id="post-antigone" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Υπέρ Κρέοντα (μετά)</strong>
+        <input type="number" id="post-creon" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Δεν είμαι σίγουρος/η (μετά)</strong>
+        <input type="number" id="post-unsure" min="0" value="0">
+      </div>
+    </div>
+
+    <button class="small no-print" type="button" onclick="calculatePostVote()">Υπολογισμός &amp; σύγκριση</button>
+
+    <div id="post-results" class="vote-results"></div>
+    <div id="post-chart" class="bar-chart"></div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Προφίλ ενεργού πολίτη ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 8 – Προφίλ ενεργού πολίτη & συμπέρασμα (με poll) -->
+  <section class="card step">
+    <h2>Βήμα 8: Προφίλ ενεργού πολίτη &amp; συλλογικό συμπέρασμα</h2>
+    <p>
+      Πρώτα καταγράφετε τις απαντήσεις της τάξης σε 4 δηλώσεις (κλίμακα 1–5).
+      Στη συνέχεια, υπολογίζεται το «προφίλ» και ενημερώνονται αυτόματα οι δείκτες.
+    </p>
+
+    <h3>Μικρό ερωτηματολόγιο (κλίμακα 1–5)</h3>
+    <p class="muted">
+      1 = Διαφωνώ απόλυτα, 2 = Μάλλον διαφωνώ, 3 = Ούτε συμφωνώ ούτε διαφωνώ,
+      4 = Μάλλον συμφωνώ, 5 = Συμφωνώ απόλυτα.
+      Για κάθε δήλωση σημειώστε πόσοι/πόσες μαθητές/τριες διάλεξαν τον κάθε αριθμό.
+    </p>
+
+    <!-- Δήλωση 1 -->
+    <div class="poll-block">
+      <strong>1. Εμπιστοσύνη στους νόμους του κράτους</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Σε γενικές γραμμές, εμπιστεύομαι ότι οι νόμοι του κράτους είναι δίκαιοι.»</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="law-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="law-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="law-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="law-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="law-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <!-- Δήλωση 2 -->
+    <div class="poll-block">
+      <strong>2. Προτεραιότητα στην προσωπική ηθική συνείδηση</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Αν ο νόμος συγκρουστεί με τη συνείδηση μου, για μένα μετράει περισσότερο η προσωπική μου ηθική κρίση.»</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="conscience-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="conscience-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="conscience-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="conscience-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="conscience-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <!-- Δήλωση 3 -->
+    <div class="poll-block">
+      <strong>3. Διαθεσιμότητα σε αντίσταση σε άδικους νόμους</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Θα ήμουν διατεθειμένος/η να παραβώ έναν νόμο που θεωρώ βαθιά άδικο,
+        ακόμη και αν υπήρχαν συνέπειες για μένα.»</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="resistance-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="resistance-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="resistance-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="resistance-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="resistance-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <!-- Δήλωση 4 -->
+    <div class="poll-block">
+      <strong>4. Σεβασμός στα ανθρώπινα δικαιώματα</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Πιστεύω ότι η προστασία των ανθρωπίνων δικαιωμάτων πρέπει να είναι προτεραιότητα,
+        ακόμη και όταν αυτό δυσκολεύει το κράτος να διατηρήσει την τάξη και την ασφάλεια.»</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="rights-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="rights-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="rights-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="rights-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="rights-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <button class="small no-print" type="button" onclick="computeCitizenPoll()">📊 Υπολογισμός προφίλ από τις απαντήσεις</button>
+    <div id="poll-results" class="muted" style="margin-top:0.4rem;"></div>
+
+    <hr style="margin:1rem 0; border:none; border-top:1px dashed var(--border);">
+
+    <p>
+      Μετά τον υπολογισμό, μπορείτε, αν θέλετε, να τροποποιήσετε λίγο τους δείκτες
+      ώστε να αποτυπώνουν και τη συζήτηση που προηγήθηκε.
+    </p>
+
+    <div id="citizen-sliders">
+      <div class="range-row">
+        <label>
+          <span>Εμπιστοσύνη στους νόμους του κράτους</span>
+          <span id="val-law">50</span>
+        </label>
+        <input type="range" id="range-law" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+      <div class="range-row">
+        <label>
+          <span>Προτεραιότητα στην προσωπική ηθική συνείδηση</span>
+          <span id="val-conscience">50</span>
+        </label>
+        <input type="range" id="range-conscience" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+      <div class="range-row">
+        <label>
+          <span>Διαθεσιμότητα σε αντίσταση σε άδικους νόμους</span>
+          <span id="val-resistance">50</span>
+        </label>
+        <input type="range" id="range-resistance" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+      <div class="range-row">
+        <label>
+          <span>Σεβασμός στα ανθρώπινα δικαιώματα</span>
+          <span id="val-rights">50</span>
+        </label>
+        <input type="range" id="range-rights" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+    </div>
+
+    <div id="citizen-summary" class="card" style="margin-top:0.7rem; padding:0.7rem 0.8rem; border-style:dashed;">
+      <p class="muted">
+        Εδώ θα εμφανίζεται μια λεκτική σύνοψη του «προφίλ ενεργού πολίτη» της τάξης,
+        με βάση τους δείκτες και τις απαντήσεις σας.
+      </p>
+    </div>
+
+    <h3>Συλλογικό συμπέρασμα της τάξης</h3>
+    <textarea id="class-summary" placeholder="2–3 προτάσεις: τι μάθαμε για τη σύγκρουση Αντιγόνης – Κρέοντα; τι σημαίνει για εμάς σήμερα να είμαστε ενεργοί/ές πολίτες;"></textarea>
+
+    <button class="small no-print" type="button" onclick="printResults()">🖨️ Αποθήκευση / Εκτύπωση αποτελεσμάτων σε PDF</button>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button class="secondary" type="button" onclick="goToStep(0)">⬅ Επιστροφή στην αρχή</button>
+    </div>
+  </section>
+</main>
+
+<!-- Ειδική σελίδα εκτύπωσης μόνο με αποτελέσματα / επιχειρήματα / σενάρια / rubric -->
+<div id="print-summary"></div>
+
+<footer>
+  ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+</footer>
+
+<script>
+  // --- Πλοήγηση βημάτων ---
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const stepIndicator = document.getElementById('stepIndicator');
+  let currentStep = 0;
+
+  function buildStepDots() {
+    stepIndicator.innerHTML = '';
+    steps.forEach((_, idx) => {
+      const dot = document.createElement('div');
+      dot.className = 'step-dot' + (idx === 0 ? ' active' : '');
+      stepIndicator.appendChild(dot);
+    });
+  }
+
+  function updateStepDots() {
+    const dots = stepIndicator.querySelectorAll('.step-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentStep);
+    });
+  }
+
+  function showStep(index) {
+    if (index < 0 || index >= steps.length) return;
+    steps.forEach((step, i) => {
+      step.classList.toggle('active', i === index);
+    });
+    currentStep = index;
+    updateStepDots();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goToStep(index) {
+    showStep(index);
+  }
+
+  document.querySelectorAll('[data-next]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (currentStep < steps.length - 1) showStep(currentStep + 1);
+    });
+  });
+
+  document.querySelectorAll('[data-prev]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (currentStep > 0) showStep(currentStep - 1);
+    });
+  });
+
+  buildStepDots();
+
+  // --- Ψηφοφορίες ---
+  let preVote = { antigone: 0, creon: 0, unsure: 0 };
+
+  function calculatePreVote() {
+    const a = parseInt(document.getElementById('pre-antigone').value) || 0;
+    const c = parseInt(document.getElementById('pre-creon').value) || 0;
+    const u = parseInt(document.getElementById('pre-unsure').value) || 0;
+    const total = a + c + u;
+
+    preVote = { antigone: a, creon: c, unsure: u };
+
+    const resEl = document.getElementById('pre-results');
+    const chartEl = document.getElementById('pre-chart');
+
+    if (total === 0) {
+      resEl.textContent = 'Δεν έχουν καταγραφεί ψήφοι.';
+      chartEl.innerHTML = '';
+      return;
+    }
+
+    const pa = ((a / total) * 100).toFixed(1);
+    const pc = ((c / total) * 100).toFixed(1);
+    const pu = ((u / total) * 100).toFixed(1);
+
+    resEl.innerHTML =
+      `Σύνολο: <strong>${total}</strong> μαθητές/τριες – ` +
+      `Αντιγόνη: <strong>${a}</strong> (${pa}%), ` +
+      `Κρέων: <strong>${c}</strong> (${pc}%), ` +
+      `Αβέβαιοι: <strong>${u}</strong> (${pu}%).`;
+
+    chartEl.innerHTML = '';
+    chartEl.appendChild(makeBarRow('Αντιγόνη', pa, 'antigone'));
+    chartEl.appendChild(makeBarRow('Κρέων', pc, 'creon'));
+    chartEl.appendChild(makeBarRow('Αβέβαιοι', pu, 'unsure'));
+  }
+
+  function calculatePostVote() {
+    const a = parseInt(document.getElementById('post-antigone').value) || 0;
+    const c = parseInt(document.getElementById('post-creon').value) || 0;
+    const u = parseInt(document.getElementById('post-unsure').value) || 0;
+    const total = a + c + u;
+
+    const resEl = document.getElementById('post-results');
+    const chartEl = document.getElementById('post-chart');
+
+    if (total === 0) {
+      resEl.textContent = 'Δεν έχουν καταγραφεί ψήφοι.';
+      chartEl.innerHTML = '';
+      return;
+    }
+
+    const pa = ((a / total) * 100).toFixed(1);
+    const pc = ((c / total) * 100).toFixed(1);
+    const pu = ((u / total) * 100).toFixed(1);
+
+    const diffA = a - preVote.antigone;
+    const diffC = c - preVote.creon;
+    const diffU = u - preVote.unsure;
+
+    function diffText(v) {
+      if (v > 0) return `(+${v})`;
+      if (v < 0) return `(${v})`;
+      return '(καμία μεταβολή)';
+    }
+
+    resEl.innerHTML =
+      `Σύνολο: <strong>${total}</strong> μαθητές/τριες – ` +
+      `Αντιγόνη: <strong>${a}</strong> (${pa}%) ${diffText(diffA)}, ` +
+      `Κρέων: <strong>${c}</strong> (${pc}%) ${diffText(diffC)}, ` +
+      `Αβέβαιοι: <strong>${u}</strong> (${pu}%) ${diffText(diffU)}.`;
+
+    chartEl.innerHTML = '';
+    chartEl.appendChild(makeBarRow('Αντιγόνη (μετά)', pa, 'antigone'));
+    chartEl.appendChild(makeBarRow('Κρέων (μετά)', pc, 'creon'));
+    chartEl.appendChild(makeBarRow('Αβέβαιοι (μετά)', pu, 'unsure'));
+  }
+
+  function makeBarRow(label, percent, type) {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+
+    const labelEl = document.createElement('div');
+    labelEl.className = 'bar-label';
+    labelEl.textContent = `${label}`;
+
+    const track = document.createElement('div');
+    track.className = 'bar-track';
+
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill';
+    if (type === 'creon') fill.classList.add('alt');
+    if (type === 'unsure') fill.classList.add('neutral');
+    fill.style.width = `${Math.max(parseFloat(percent), 0.1)}%`;
+
+    track.appendChild(fill);
+
+    const pct = document.createElement('div');
+    pct.style.width = '40px';
+    pct.style.textAlign = 'right';
+    pct.style.fontSize = '0.85rem';
+    pct.textContent = `${percent}%`;
+
+    row.appendChild(labelEl);
+    row.appendChild(track);
+    row.appendChild(pct);
+
+    return row;
+  }
+
+  // --- Δυναμικά επιχειρήματα (Βήμα 4) ---
+  function addArgumentCard(side) {
+    const containerId = side === 'antigone' ? 'antigone-arguments' : 'creon-arguments';
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const index = container.querySelectorAll('.arg-card').length + 1;
+
+    const card = document.createElement('div');
+    card.className = 'arg-card';
+
+    const title = document.createElement('div');
+    title.className = 'arg-card-title';
+    title.textContent = `Επιχείρημα ${index}`;
+    card.appendChild(title);
+
+    const t1 = document.createElement('textarea');
+    t1.placeholder = 'Σύντομη διατύπωση επιχειρήματος...';
+    card.appendChild(t1);
+
+    const t2 = document.createElement('textarea');
+    t2.placeholder = 'Στήριξη από το κείμενο (χωρίο, παραφράση)...';
+    card.appendChild(t2);
+
+    const t3 = document.createElement('textarea');
+    t3.placeholder = 'Σύνδεση με σήμερα (π.χ. κινήματα, δικαιώματα / τάξη, ασφάλεια)...';
+    card.appendChild(t3);
+
+    container.appendChild(card);
+  }
+
+  // --- Χρονόμετρο debate ---
+  let timerInterval = null;
+  let remainingSeconds = 0;
+
+  function updateTimerDisplay() {
+    const min = Math.floor(remainingSeconds / 60);
+    const sec = remainingSeconds % 60;
+    document.getElementById('display-min').textContent = String(min).padStart(2, '0');
+    document.getElementById('display-sec').textContent = String(sec).padStart(2, '0');
+  }
+
+  function startTimer() {
+    const min = parseInt(document.getElementById('timer-minutes').value) || 0;
+    const sec = parseInt(document.getElementById('timer-seconds').value) || 0;
+    remainingSeconds = min * 60 + sec;
+
+    const speaker = document.getElementById('speaker-select').value;
+    document.getElementById('current-speaker').textContent = 'Τώρα μιλά: ' + speaker;
+
+    if (remainingSeconds <= 0) {
+      alert('Ορίστε έναν χρόνο μεγαλύτερο του μηδενός.');
+      return;
+    }
+
+    if (timerInterval) {
+      clearInterval(timerInterval);
+    }
+
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      remainingSeconds--;
+      updateTimerDisplay();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert('Τέλος χρόνου για τον/την ομιλητή/τρια!');
+      }
+    }, 1000);
+  }
+
+  function resetTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    const min = parseInt(document.getElementById('timer-minutes').value) || 0;
+    const sec = parseInt(document.getElementById('timer-seconds').value) || 0;
+    remainingSeconds = min * 60 + sec;
+    updateTimerDisplay();
+  }
+
+  document.getElementById('speaker-select').addEventListener('change', (e) => {
+    document.getElementById('current-speaker').textContent = 'Τώρα μιλά: ' + e.target.value;
+  });
+
+  // --- Toggle phrase bank (Βήμα 5) ---
+  function togglePhraseBank() {
+    const box = document.getElementById('phrase-bank');
+    const btn = document.getElementById('phrase-bank-toggle');
+    if (!box || !btn) return;
+    const visible = box.style.display === 'block';
+    box.style.display = visible ? 'none' : 'block';
+    btn.textContent = visible
+      ? '🗣️ Φράσεις για διατύπωση επιχειρημάτων'
+      : '🗣️ Απόκρυψη φράσεων';
+  }
+
+  // --- Προφίλ ενεργού πολίτη ---
+  function describeLevel(value) {
+    const v = Number(value);
+    if (v <= 33) return 'χαμηλή';
+    if (v <= 66) return 'μέτρια';
+    return 'υψηλή';
+  }
+
+  function updateCitizenProfile() {
+    const law = document.getElementById('range-law').value;
+    const conscience = document.getElementById('range-conscience').value;
+    const resistance = document.getElementById('range-resistance').value;
+    const rights = document.getElementById('range-rights').value;
+
+    document.getElementById('val-law').textContent = law;
+    document.getElementById('val-conscience').textContent = conscience;
+    document.getElementById('val-resistance').textContent = resistance;
+    document.getElementById('val-rights').textContent = rights;
+
+    const summary = document.getElementById('citizen-summary');
+
+    const text =
+      `Η τάξη δείχνει να έχει ${describeLevel(law)} εμπιστοσύνη στους νόμους του κράτους, ` +
+      `και ${describeLevel(conscience)} προτεραιότητα στην προσωπική ηθική συνείδηση. ` +
+      `Η διάθεση για αντίσταση σε νόμους που θεωρούνται άδικοι είναι ` +
+      `${describeLevel(resistance)}, ενώ ο σεβασμός στα ανθρώπινα δικαιώματα ` +
+      `εμφανίζεται ως ${describeLevel(rights)} αξία.`;
+
+    summary.innerHTML = `<p>${text}</p>`;
+  }
+
+  // --- Υπολογισμός poll για προφίλ ενεργού πολίτη ---
+  function computeCitizenPoll() {
+    const dims = [
+      { key: 'law', label: 'Εμπιστοσύνη στους νόμους του κράτους' },
+      { key: 'conscience', label: 'Προτεραιότητα στην προσωπική ηθική συνείδηση' },
+      { key: 'resistance', label: 'Διαθεσιμότητα σε αντίσταση σε άδικους νόμους' },
+      { key: 'rights', label: 'Σεβασμός στα ανθρώπινα δικαιώματα' }
+    ];
+
+    let summaryText = '';
+
+    dims.forEach(dim => {
+      let total = 0;
+      let weighted = 0;
+      for (let i = 1; i <= 5; i++) {
+        const val = parseInt(document.getElementById(`${dim.key}-${i}`).value) || 0;
+        total += val;
+        weighted += val * i;
+      }
+
+      if (total > 0) {
+        const mean = weighted / total;
+        const sliderVal = Math.round(((mean - 1) / 4) * 100);
+        const clamped = Math.max(0, Math.min(100, sliderVal));
+
+        const rangeEl = document.getElementById('range-' + dim.key);
+        const valEl = document.getElementById('val-' + dim.key);
+        if (rangeEl && valEl) {
+          rangeEl.value = clamped;
+          valEl.textContent = clamped;
+        }
+
+        summaryText += `${dim.label}: μέσος όρος ${mean.toFixed(2)}/5 (N=${total}). `;
+      } else {
+        summaryText += `${dim.label}: δεν καταγράφηκαν απαντήσεις. `;
+      }
+    });
+
+    updateCitizenProfile();
+    const resDiv = document.getElementById('poll-results');
+    resDiv.textContent = summaryText.trim();
+  }
+
+  // --- Βοηθητική: αφαίρεση HTML tags ---
+  function stripHtml(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  }
+
+  // --- Rubric κριτών (συλλογή βαθμολογίας γύρου) ---
+  function gatherRoundStats() {
+    let totalA = 0;
+    let totalC = 0;
+    let any = false;
+    for (let i = 1; i <= 4; i++) {
+      const a = parseInt(document.getElementById('rubric-antigone-' + i)?.value) || 0;
+      const c = parseInt(document.getElementById('rubric-creon-' + i)?.value) || 0;
+      if (a > 0 || c > 0) any = true;
+      totalA += a;
+      totalC += c;
+    }
+    return { totalA, totalC, any };
+  }
+
+  function calculateRoundScores() {
+    const stats = gatherRoundStats();
+    const resEl = document.getElementById('round-results');
+    const fillEl = document.getElementById('round-progress-fill');
+       const labelEl = document.getElementById('round-progress-label');
+
+    if (!stats.any) {
+      resEl.textContent = 'Δεν έχουν καταγραφεί βαθμολογίες για τον γύρο.';
+      if (fillEl) fillEl.style.width = '0%';
+      if (labelEl) labelEl.textContent = '';
+      return;
+    }
+
+    const maxPerSide = 4 * 4; // 4 κριτήρια x 4 βαθμοί
+    const totalA = stats.totalA;
+    const totalC = stats.totalC;
+    const totalAll = totalA + totalC;
+
+    let winner;
+    if (totalA > totalC) winner = 'Αντιγόνη';
+    else if (totalC > totalA) winner = 'Κρέων';
+    else winner = 'Ισοπαλία';
+
+    resEl.innerHTML =
+      `Συνολική βαθμολογία Αντιγόνης: <strong>${totalA}</strong> / ${maxPerSide} &nbsp;–&nbsp; ` +
+      `Συνολική βαθμολογία Κρέοντα: <strong>${totalC}</strong> / ${maxPerSide}. ` +
+      `<br>Νικητής γύρου (με βάση τη βαθμολογία): <strong>${winner}</strong>.`;
+
+    if (totalAll > 0 && fillEl && labelEl) {
+      const percentA = (totalA / totalAll) * 100;
+      const percentC = 100 - percentA;
+      fillEl.style.width = percentA.toFixed(1) + '%';
+      labelEl.textContent =
+        `Ποσοστό βαθμολογίας – Αντιγόνη: ${percentA.toFixed(1)}%, Κρέων: ${percentC.toFixed(1)}%.`;
+    }
+  }
+
+  // --- Εκτύπωση μόνο rubric (Βήμα 6) – καθαρή σελίδα ---
+  function printRound() {
+    const container = document.getElementById('print-summary');
+    const stats = gatherRoundStats();
+
+    let html = '';
+    html += '<h1>Αντιγόνη vs Κρέων – Βαθμολογία κριτών/τριών (γύρος debate)</h1>';
+
+    const maxPerSide = 4 * 4;
+    if (!stats.any) {
+      html += '<p>Δεν έχουν καταγραφεί ακόμη βαθμολογίες για τον γύρο.</p>';
+    } else {
+      let winner;
+      if (stats.totalA > stats.totalC) winner = 'Αντιγόνη';
+      else if (stats.totalC > stats.totalA) winner = 'Κρέων';
+      else winner = 'Ισοπαλία';
+
+      html += '<h2>Συνολική εικόνα</h2>';
+      html += `<p>Συνολική βαθμολογία Αντιγόνης: <strong>${stats.totalA}</strong> / ${maxPerSide}.<br>`;
+      html += `Συνολική βαθμολογία Κρέοντα: <strong>${stats.totalC}</strong> / ${maxPerSide}.<br>`;
+      html += `Νικητής γύρου (με βάση τη βαθμολογία): <strong>${winner}</strong>.</p>`;
+
+      const totalAll = stats.totalA + stats.totalC;
+      if (totalAll > 0) {
+        const percentA = (stats.totalA / totalAll) * 100;
+        const percentC = 100 - percentA;
+        html += `<p>Ποσοστό συμμετοχής στη συνολική βαθμολογία: Αντιγόνη ${percentA.toFixed(1)}% – Κρέων ${percentC.toFixed(1)}%.</p>`;
+      }
+
+      const criteriaTexts = [
+        'Χρησιμοποίησε η ομάδα συγκεκριμένα χωρία ή στοιχεία από το κείμενο;',
+        'Σύνδεσε τα επιχειρήματα με τη σημερινή πραγματικότητα;',
+        'Τήρησε τους κανόνες σεβασμού απέναντι στον αντίλογο;',
+        'Διατύπωσε σαφές συμπέρασμα;'
+      ];
+
+      html += '<h2>Αναλυτικά ανά κριτήριο</h2><ol>';
+      for (let i = 1; i <= 4; i++) {
+        const a = parseInt(document.getElementById('rubric-antigone-' + i)?.value) || 0;
+        const c = parseInt(document.getElementById('rubric-creon-' + i)?.value) || 0;
+        if (a === 0 && c === 0) continue;
+        html += `<li><strong>${criteriaTexts[i - 1]}</strong><br>` +
+                `Αντιγόνη: ${a || '—'} / 4 &nbsp;–&nbsp; Κρέων: ${c || '—'} / 4</li>`;
+      }
+      html += '</ol>';
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // --- Συλλογή επιχειρημάτων για εκτύπωση ---
+  function collectArgumentsForPrint(side) {
+    const containerId = side === 'antigone' ? 'antigone-arguments' : 'creon-arguments';
+    const container = document.getElementById(containerId);
+    if (!container) return [];
+
+    const cards = container.querySelectorAll('.arg-card');
+    const items = [];
+
+    cards.forEach(card => {
+      const fields = card.querySelectorAll('textarea');
+      if (!fields.length) return;
+      const text = (fields[0].value || '').trim();
+      const support = (fields[1].value || '').trim();
+      const modern = (fields[2].value || '').trim();
+
+      const parts = [];
+      if (text) parts.push(text);
+      if (support) parts.push('Τεκμηρίωση: ' + support);
+      if (modern) parts.push('Σύνδεση με σήμερα: ' + modern);
+
+      if (parts.length) {
+        items.push(parts.join(' — '));
+      }
+    });
+
+    return items;
+  }
+
+  // --- Εκτύπωση ΜΟΝΟ επιχειρημάτων (Βήμα 4) ---
+  function printArguments() {
+    const container = document.getElementById('print-summary');
+    let html = '';
+
+    html += '<h1>Αντιγόνη vs Κρέων – Τράπεζα Επιχειρημάτων</h1>';
+
+    const antItems = collectArgumentsForPrint('antigone');
+    const creItems = collectArgumentsForPrint('creon');
+
+    if (!antItems.length && !creItems.length) {
+      html += '<p>Δεν έχουν καταγραφεί επιχειρήματα.</p>';
+    } else {
+      if (antItems.length) {
+        html += '<h2>Επιχειρήματα Αντιγόνης</h2><ul>';
+        antItems.forEach(item => {
+          html += '<li>' + item.replace(/\n/g, '<br>') + '</li>';
+        });
+        html += '</ul>';
+      }
+      if (creItems.length) {
+        html += '<h2>Επιχειρήματα Κρέοντα</h2><ul>';
+        creItems.forEach(item => {
+          html += '<li>' + item.replace(/\n/g, '<br>') + '</li>';
+        });
+        html += '</ul>';
+      }
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // --- Εκτύπωση ΜΟΝΟ σεναρίων (Βήμα 5) ---
+  function printScenarios() {
+    const container = document.getElementById('print-summary');
+    let html = '';
+
+    html += '<h1>Αντιγόνη vs Κρέων – Σενάρια πολιτικής ανυπακοής</h1>';
+
+    const scenarioDetails = document.querySelectorAll('details.scenario');
+
+    if (!scenarioDetails.length) {
+      html += '<p>Δεν έχουν καταγραφεί σενάρια.</p>';
+    } else {
+      scenarioDetails.forEach((det, index) => {
+        const summaryEl = det.querySelector('summary');
+        const title = summaryEl ? summaryEl.textContent.trim() : `Σενάριο ${index + 1}`;
+
+        const descEls = det.querySelectorAll('.scenario-description');
+        let descText = '';
+        descEls.forEach(p => {
+          const t = (p.textContent || '').trim();
+          if (t) {
+            descText += (descText ? ' ' : '') + t;
+          }
+        });
+
+        const antigoneId = det.dataset.antigoneId;
+        const creonId = det.dataset.creonId;
+
+        const antigoneText = antigoneId
+          ? (document.getElementById(antigoneId)?.value || '').trim()
+          : '';
+        const creonText = creonId
+          ? (document.getElementById(creonId)?.value || '').trim()
+          : '';
+
+        html += `<h2>${title}</h2>`;
+        if (descText) {
+          html += `<p>${descText}</p>`;
+        }
+
+        // Σενάριο 4 – επιπλέον περιγραφή από την τάξη
+        if (index === 3) {
+          const extraDesc = (document.getElementById('scenario4-description')?.value || '').trim();
+          if (extraDesc) {
+            html += '<h3>Περιγραφή σεναρίου από την τάξη</h3>';
+            html += '<p>' + extraDesc.replace(/\n/g, '<br>') + '</p>';
+          }
+        }
+
+        if (antigoneText || creonText) {
+          if (antigoneText) {
+            html += '<h3>Οπτική Αντιγόνης</h3><p>' +
+                    antigoneText.replace(/\n/g, '<br>') + '</p>';
+          }
+          if (creonText) {
+            html += '<h3>Οπτική Κρέοντα</h3><p>' +
+                    creonText.replace(/\n/g, '<br>') + '</p>';
+          }
+        } else {
+          html += '<p><em>Δεν έχουν καταγραφεί ακόμη θέσεις για αυτό το σενάριο.</em></p>';
+        }
+      });
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // --- Δημιουργία ειδικής σελίδας αποτελεσμάτων & εκτύπωση (ολόκληρη δραστηριότητα) ---
+  function printResults() {
+    const container = document.getElementById('print-summary');
+    let html = '';
+
+    html += '<h1>Αντιγόνη vs Κρέων – Αποτελέσματα Δραστηριότητας</h1>';
+
+    // Αρχική ψηφοφορία
+    const preText = stripHtml(document.getElementById('pre-results').innerHTML || '').trim();
+    if (preText) {
+      html += '<h2>Αρχική ψηφοφορία</h2><p>' + preText + '</p>';
+    }
+
+    // Τελική ψηφοφορία
+    const postText = stripHtml(document.getElementById('post-results').innerHTML || '').trim();
+    if (postText) {
+      html += '<h2>Τελική ψηφοφορία</h2><p>' + postText + '</p>';
+    }
+
+    // Ερωτηματολόγιο
+    const pollText = (document.getElementById('poll-results').textContent || '').trim();
+    if (pollText) {
+      html += '<h2>Ερωτηματολόγιο – Προφίλ ενεργού πολίτη</h2><p>' + pollText + '</p>';
+    }
+
+    // Λεκτική σύνοψη προφίλ
+    const citizenText = stripHtml(document.getElementById('citizen-summary').innerHTML || '').trim();
+    if (citizenText) {
+      html += '<h3>Λεκτική σύνοψη προφίλ</h3><p>' + citizenText + '</p>';
+    }
+
+    // Συλλογικό συμπέρασμα
+    const classSummary = (document.getElementById('class-summary').value || '').trim();
+    if (classSummary) {
+      html += '<h2>Συλλογικό συμπέρασμα της τάξης</h2><p>' +
+              classSummary.replace(/\n/g, '<br>') + '</p>';
+    }
+
+    // Σημειώσεις κριτών
+    const judges = (document.getElementById('judges-notes').value || '').trim();
+    if (judges) {
+      html += '<h2>Σημειώσεις κριτών/τριών / παρατηρητών/τριών</h2><p>' +
+              judges.replace(/\n/g, '<br>') + '</p>';
+    }
+
+    // Βαθμολογία rubric (τελευταίος γύρος)
+    const roundStats = gatherRoundStats();
+    if (roundStats.any) {
+      const maxPerSide = 4 * 4;
+      const totalA = roundStats.totalA;
+      const totalC = roundStats.totalC;
+      let winner;
+      if (totalA > totalC) winner = 'Αντιγόνη';
+      else if (totalC > totalA) winner = 'Κρέων';
+      else winner = 'Ισοπαλία';
+
+      html += '<h2>Βαθμολογία κριτών/τριών (τελευταίος γύρος)</h2>';
+      html += `<p>Αντιγόνη: ${totalA} / ${maxPerSide}, Κρέων: ${totalC} / ${maxPerSide}. ` +
+              `Νικητής γύρου (βάσει rubric): ${winner}.</p>`;
+    }
+
+    // Σύγχρονα παραδείγματα – σύνοψη
+    const scenarioDetails = document.querySelectorAll('details.scenario');
+    if (scenarioDetails.length) {
+      html += '<h2>Σύγχρονα παραδείγματα πολιτικής ανυπακοής (σύνοψη)</h2>';
+      scenarioDetails.forEach((det, index) => {
+        const summaryEl = det.querySelector('summary');
+        const title = summaryEl ? summaryEl.textContent.trim() : `Σενάριο ${index + 1}`;
+        const antigoneId = det.dataset.antigoneId;
+        const creonId = det.dataset.creonId;
+
+        const antigoneText = antigoneId
+          ? (document.getElementById(antigoneId)?.value || '').trim()
+          : '';
+        const creonText = creonId
+          ? (document.getElementById(creonId)?.value || '').trim()
+          : '';
+
+        if (antigoneText || creonText) {
+          html += `<h3>${title}</h3>`;
+          if (antigoneText) {
+            html += '<p><strong>Οπτική Αντιγόνης:</strong> ' +
+                    antigoneText.replace(/\n/g, '<br>') + '</p>';
+          }
+          if (creonText) {
+            html += '<p><strong>Οπτική Κρέοντα:</strong> ' +
+                    creonText.replace(/\n/g, '<br>') + '</p>';
+          }
+        }
+      });
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // --- Αρχικοποίηση κατά τη φόρτωση ---
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1 αρχικό πλαίσιο επιχειρήματος για κάθε πλευρά
+    addArgumentCard('antigone');
+    addArgumentCard('creon');
+    // Χρονόμετρο & προφίλ
+    resetTimer();
+    updateCitizenProfile();
+  });
+</script>
+</body>
+</html>
